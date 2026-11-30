@@ -366,29 +366,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showAbout() {
-
-        val githubUrl = "https://github.com/EyyLiiM/DoitMate"
-
-        val information = """
-            DoitMate
-            Smart Student Budget Tracker
-
-            Developed by: MUHAMMAD ALIM ILMAN BIN KAMARUZAMAN
-            Student ID: 2025223794
-            Group: CS2703B1
-            Programme: CS270
-
-            Copyright © 2026 DoitMate
-        """.trimIndent()
-
-        AlertDialog.Builder(this)
-            .setTitle("About DoitMate")
-            .setMessage(information)
-            .setPositiveButton("Close", null)
-            .setNeutralButton("Open GitHub") { _, _ ->
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(githubUrl))
-                startActivity(intent)
-            }
-            .show()
+        val intent = Intent(this, AboutActivity::class.java)
+        startActivity(intent)
     }
 }
