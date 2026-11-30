@@ -1,10 +1,10 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/historyMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F1F5F9"
+    android:background="@drawable/bg_main_gradient"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,31 +17,32 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Expense History"
-            android:textColor="#0F172A"
-            android:textSize="28sp"
+            android:textColor="#F8FAFC"
+            android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Track your daily spending."
-            android:textColor="#64748B"
+            android:textColor="#94A3B8"
             android:textSize="14sp"
             android:layout_marginBottom="24dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#2563EB"
+            android:background="@drawable/bg_balance_card"
+            android:elevation="8dp"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="24dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Total Expenses"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp" />
+                android:textColor="#F1F5F9"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/txtHistoryTotal"
@@ -49,15 +50,16 @@
                 android:layout_height="wrap_content"
                 android:text="RM 0.00"
                 android:textColor="#FFFFFF"
-                android:textSize="32sp"
+                android:textSize="38sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/txtTransactionCount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:text="0 transactions"
-                android:textColor="#FFFFFF"
+                android:textColor="#F8FAFC"
                 android:textSize="14sp" />
 
         </LinearLayout>
@@ -68,7 +70,7 @@
             android:layout_marginTop="24dp"
             android:layout_marginBottom="12dp"
             android:text="Recent Transactions"
-            android:textColor="#0F172A"
+            android:textColor="#F8FAFC"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -79,7 +81,7 @@
             android:gravity="center"
             android:padding="24dp"
             android:text="No expenses recorded."
-            android:textColor="#64748B"
+            android:textColor="#94A3B8"
             android:textSize="16sp" />
 
         <LinearLayout
@@ -88,14 +90,17 @@
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnBack"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="#2563EB"
+            android:background="@drawable/bg_button_secondary"
             android:text="Back to Dashboard"
-            android:textColor="#FFFFFF" />
+            android:textAllCaps="false"
+            android:textColor="#F8FAFC"
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 

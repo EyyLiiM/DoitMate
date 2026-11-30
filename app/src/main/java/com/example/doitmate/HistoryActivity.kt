@@ -1,4 +1,3 @@
-
 package com.example.doitmate
 
 import android.graphics.Color
@@ -127,13 +126,15 @@ class HistoryActivity : AppCompatActivity() {
 
         val background = GradientDrawable()
 
-        background.setColor(Color.WHITE)
+        background.setColor(Color.parseColor("#1E293B"))
 
-        background.cornerRadius = dp(12).toFloat()
+        background.setStroke(dp(1), Color.parseColor("#334155"))
+
+        background.cornerRadius = dp(18).toFloat()
 
         card.background = background
 
-        card.elevation = dp(2).toFloat()
+        card.elevation = dp(4).toFloat()
 
         val params = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
@@ -151,7 +152,7 @@ class HistoryActivity : AppCompatActivity() {
         category.textSize = 18f
 
         category.setTextColor(
-            Color.parseColor("#0F172A")
+            Color.parseColor("#F8FAFC")
         )
 
         category.setTypeface(
@@ -166,7 +167,7 @@ class HistoryActivity : AppCompatActivity() {
         description.textSize = 15f
 
         description.setTextColor(
-            Color.parseColor("#64748B")
+            Color.parseColor("#94A3B8")
         )
 
         val amount = TextView(this)
@@ -176,7 +177,7 @@ class HistoryActivity : AppCompatActivity() {
         amount.textSize = 20f
 
         amount.setTextColor(
-            Color.parseColor("#DC2626")
+            Color.parseColor("#F87171")
         )
 
         amount.setTypeface(
