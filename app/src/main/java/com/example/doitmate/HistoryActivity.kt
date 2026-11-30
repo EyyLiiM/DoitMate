@@ -1,13 +1,18 @@
+
 package com.example.doitmate
 
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -21,6 +26,7 @@ class HistoryActivity : AppCompatActivity() {
     private lateinit var historyContainer: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_history)
@@ -115,7 +121,9 @@ class HistoryActivity : AppCompatActivity() {
 
         val card = LinearLayout(this)
 
-        card.orientation = LinearLayout.VERTICAL
+        card.orientation = LinearLayout.HORIZONTAL
+
+        card.gravity = Gravity.CENTER_VERTICAL
 
         card.setPadding(
             dp(16),
@@ -126,9 +134,14 @@ class HistoryActivity : AppCompatActivity() {
 
         val background = GradientDrawable()
 
-        background.setColor(Color.parseColor("#1E293B"))
+        background.setColor(
+            Color.parseColor("#1E293B")
+        )
 
-        background.setStroke(dp(1), Color.parseColor("#334155"))
+        background.setStroke(
+            dp(1),
+            Color.parseColor("#334155")
+        )
 
         background.cornerRadius = dp(18).toFloat()
 
@@ -144,6 +157,17 @@ class HistoryActivity : AppCompatActivity() {
         params.bottomMargin = dp(12)
 
         card.layoutParams = params
+
+        // Expense information
+        val details = LinearLayout(this)
+
+        details.orientation = LinearLayout.VERTICAL
+
+        details.layoutParams = LinearLayout.LayoutParams(
+            0,
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            1f
+        )
 
         val category = TextView(this)
 
@@ -192,17 +216,118 @@ class HistoryActivity : AppCompatActivity() {
         date.textSize = 13f
 
         date.setTextColor(
-            Color.parseColor("#64748B")
+            Color.parseColor("#94A3B8")
         )
 
-        card.addView(category)
+        details.addView(category)
 
-        card.addView(description)
+        details.addView(description)
 
-        card.addView(amount)
+        details.addView(amount)
 
-        card.addView(date)
+        details.addView(date)
+
+        // Delete button
+        val btnDelete = ImageButton(this)
+
+        btnDelete.setImageResource(
+            android.R.drawable.ic_menu_delete
+        )
+
+        btnDelete.setColorFilter(
+            Color.parseColor("#F87171")
+        )
+
+        btnDelete.contentDescription =
+            "Delete ${expense.description}"
+
+        val deleteBackground = GradientDrawable()
+
+        deleteBackground.setColor(
+            Color.parseColor("#3F2530")
+        )
+
+        deleteBackground.cornerRadius =
+            dp(12).toFloat()
+
+        btnDelete.background = deleteBackground
+
+        val deleteParams = LinearLayout.LayoutParams(
+            dp(48),
+            dp(48)
+        )
+
+        deleteParams.marginStart = dp(12)
+
+        btnDelete.layoutParams = deleteParams
+
+        btnDelete.setPadding(
+            dp(12),
+            dp(12),
+            dp(12),
+            dp(12)
+        )
+
+        btnDelete.setOnClickListener {
+
+            showDeleteConfirmation(expense)
+        }
+
+        card.addView(details)
+
+        card.addView(btnDelete)
 
         historyContainer.addView(card)
+    }
+
+    // Delete confirmation dialog
+    private fun showDeleteConfirmation(expense: Expense) {
+
+        val dialog = AlertDialog.Builder(
+            this,
+            R.style.DarkDialogTheme
+        )
+            .setTitle("Delete Expense?")
+            .setMessage(
+                "Are you sure you want to delete " +
+                        "${expense.description} " +
+                        "(${money(expense.amount)})?\n\n" +
+                        "This action cannot be undone."
+            )
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Delete") { _, _ ->
+
+                ExpenseStorage.deleteExpense(
+                    this,
+                    expense.id
+                )
+
+                displayHistory()
+
+                Toast.makeText(
+                    this,
+                    "Expense deleted successfully",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            .create()
+
+        dialog.show()
+
+        dialog.window?.setBackgroundDrawableResource(
+            R.drawable.bg_card_surface
+        )
+
+        dialog.getButton(
+            AlertDialog.BUTTON_POSITIVE
+        ).setTextColor(
+            Color.parseColor("#F87171")
+        )
+
+        dialog.getButton(
+            AlertDialog.BUTTON_NEGATIVE
+        ).setTextColor(
+            Color.parseColor("#94A3B8")
+        )
     }
 }

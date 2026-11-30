@@ -12,7 +12,9 @@ object ExpenseStorage {
     private const val KEY_EXPENSES = "expenses"
 
     private fun preferences(context: Context) =
-        context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        context.getSharedPreferences(
+            PREF_NAME, Context.MODE_PRIVATE
+        )
 
     fun saveBudget(context: Context, budget: Double) {
         preferences(context).edit()
@@ -26,15 +28,19 @@ object ExpenseStorage {
     }
 
     fun saveExpenses(context: Context, expenses: List<Expense>) {
+
         val jsonArray = JSONArray()
 
         for (expense in expenses) {
+
             val item = JSONObject()
+
             item.put("id", expense.id)
             item.put("category", expense.category)
             item.put("description", expense.description)
             item.put("amount", expense.amount)
             item.put("date", expense.date)
+
             jsonArray.put(item)
         }
 
@@ -44,15 +50,18 @@ object ExpenseStorage {
     }
 
     fun getExpenses(context: Context): MutableList<Expense> {
+
         val result = mutableListOf<Expense>()
 
         val savedData = preferences(context)
             .getString(KEY_EXPENSES, "[]") ?: "[]"
 
         try {
+
             val jsonArray = JSONArray(savedData)
 
             for (i in 0 until jsonArray.length()) {
+
                 val item = jsonArray.getJSONObject(i)
 
                 result.add(
@@ -65,6 +74,7 @@ object ExpenseStorage {
                     )
                 )
             }
+
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -73,8 +83,21 @@ object ExpenseStorage {
     }
 
     fun addExpense(context: Context, expense: Expense) {
+
         val expenses = getExpenses(context)
+
         expenses.add(expense)
+
+        saveExpenses(context, expenses)
+    }
+
+    // Delete Expense
+    fun deleteExpense(context: Context, expenseId: Int) {
+
+        val expenses = getExpenses(context)
+
+        expenses.removeAll { it.id == expenseId }
+
         saveExpenses(context, expenses)
     }
 }

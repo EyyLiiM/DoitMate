@@ -1,4 +1,3 @@
-
 package com.example.doitmate
 
 import android.content.Intent
@@ -100,6 +99,26 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    override fun onResume() {
+        super.onResume()
+        updateDashboard()
+    }
+
+    private fun isValidAmount(value: String): Boolean {
+
+        val text = value.trim()
+
+        val amount = text.toDoubleOrNull()
+            ?: return false
+
+        val pattern = Regex("[0-9]+(\\.[0-9]{1,2})?")
+
+        return amount.isFinite() &&
+                amount >= 0.01 &&
+                amount <= 1000000 &&
+                pattern.matches(text)
+    }
+
     private fun updateDashboard() {
 
         budget = ExpenseStorage.getBudget(this)
@@ -131,19 +150,24 @@ class MainActivity : AppCompatActivity() {
         val color: Int
 
         when {
+            budget <= 0 -> {
+                status = "No Budget Set"
+                color = Color.parseColor("#94A3B8")
+            }
+
             totalExpenses > budget -> {
                 status = "Over Budget"
-                color = Color.parseColor("#DC2626")
+                color = Color.parseColor("#F87171")
             }
 
             percentage >= 80 -> {
                 status = "Warning"
-                color = Color.parseColor("#B45309")
+                color = Color.parseColor("#FBBF24")
             }
 
             else -> {
                 status = "Good Budget"
-                color = Color.parseColor("#15803D")
+                color = Color.parseColor("#4ADE80")
             }
         }
 
@@ -193,18 +217,16 @@ class MainActivity : AppCompatActivity() {
             AlertDialog.BUTTON_POSITIVE
         ).setOnClickListener {
 
-            val newBudget =
-                input.text.toString().toDoubleOrNull()
+            val budgetText = input.text.toString().trim()
 
-            if (newBudget == null ||
-                !newBudget.isFinite() ||
-                newBudget <= 0 ||
-                newBudget > 1000000
-            ) {
-                input.error = "Enter a valid budget (RM 0.01 - 1,000,000)"
-            } else if (newBudget < 0.01) {
-                input.error = "Minimum budget is RM 0.01"
+            if (!isValidAmount(budgetText)) {
+
+                input.error =
+                    "Enter RM 0.01 - 1,000,000 (max 2 decimal places)"
+
             } else {
+
+                val newBudget = budgetText.toDouble()
 
                 ExpenseStorage.saveBudget(
                     this, newBudget
@@ -312,24 +334,22 @@ class MainActivity : AppCompatActivity() {
             val description =
                 descriptionInput.text.toString().trim()
 
-            val amount =
-                amountInput.text.toString().toDoubleOrNull()
+            val amountText =
+                amountInput.text.toString().trim()
 
             if (description.isEmpty()) {
 
                 descriptionInput.error =
                     "Please enter a description"
 
-            } else if (amount == null ||
-                !amount.isFinite() ||
-                amount < 0.01 ||
-                amount > 1000000
-            ) {
+            } else if (!isValidAmount(amountText)) {
 
                 amountInput.error =
-                    "Enter a valid amount (RM 0.01 - 1,000,000)"
+                    "Enter RM 0.01 - 1,000,000 (max 2 decimal places)"
 
             } else {
+
+                val amount = amountText.toDouble()
 
                 val date = SimpleDateFormat(
                     "dd/MM/yyyy",
