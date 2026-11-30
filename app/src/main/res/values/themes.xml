@@ -6,4 +6,12 @@
     </style>
 
     <style name="Theme.DoitMate" parent="Base.Theme.DoitMate" />
+
+    <style name="DarkDialogTheme" parent="Theme.Material3.Dark.Dialog.Alert">
+        <item name="android:background">#1E293B</item>
+        <item name="colorSurface">#1E293B</item>
+        <item name="colorOnSurface">#F8FAFC</item>
+        <item name="colorPrimary">#60A5FA</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+    </style>
 </resources>

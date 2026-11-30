@@ -13,6 +13,7 @@ import android.view.ViewGroup
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import java.text.SimpleDateFormat
@@ -158,24 +159,35 @@ class MainActivity : AppCompatActivity() {
 
     private fun showSetBudget() {
 
+        val container = LinearLayout(this)
+        container.orientation = LinearLayout.VERTICAL
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        container.setPadding(pad, pad, pad, pad)
+
         val input = EditText(this)
-
         input.hint = "Enter monthly budget"
-
+        input.setHintTextColor(Color.parseColor("#94A3B8"))
+        input.setTextColor(Color.parseColor("#F8FAFC"))
+        input.background = ContextCompat.getDrawable(this, R.drawable.bg_input_field)
+        val p = (12 * resources.displayMetrics.density).toInt()
+        input.setPadding(p, p, p, p)
         input.inputType =
             InputType.TYPE_CLASS_NUMBER or
                     InputType.TYPE_NUMBER_FLAG_DECIMAL
-
         input.setText(budget.toString())
+        container.addView(input)
 
-        val dialog = AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this, R.style.DarkDialogTheme)
             .setTitle("Set Monthly Budget")
-            .setView(input)
+            .setView(container)
             .setPositiveButton("Save", null)
             .setNegativeButton("Cancel", null)
             .create()
 
         dialog.show()
+        dialog.window?.setBackgroundDrawableResource(R.drawable.bg_card_surface)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(Color.parseColor("#60A5FA"))
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(Color.parseColor("#94A3B8"))
 
         dialog.getButton(
             AlertDialog.BUTTON_POSITIVE
@@ -214,13 +226,13 @@ class MainActivity : AppCompatActivity() {
     private fun showAddExpense() {
 
         val layout = LinearLayout(this)
-
         layout.orientation = LinearLayout.VERTICAL
 
-        val padding =
-            (20 * resources.displayMetrics.density).toInt()
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        val fieldPadding = (12 * resources.displayMetrics.density).toInt()
+        val fieldMargin = (12 * resources.displayMetrics.density).toInt()
 
-        layout.setPadding(padding, padding, padding, padding)
+        layout.setPadding(pad, pad, pad, pad)
 
         val categories = arrayOf(
             "Food",
@@ -233,27 +245,43 @@ class MainActivity : AppCompatActivity() {
         )
 
         val spinner = Spinner(this)
-
         val adapter = ArrayAdapter(
             this,
-            android.R.layout.simple_spinner_item,
+            R.layout.spinner_item_dark,
             categories
         )
-
         adapter.setDropDownViewResource(
-            android.R.layout.simple_spinner_dropdown_item
+            R.layout.spinner_dropdown_item_dark
         )
-
         spinner.adapter = adapter
+        spinner.background = ContextCompat.getDrawable(this, R.drawable.bg_input_field)
+        spinner.setPadding(fieldPadding, fieldPadding, fieldPadding, fieldPadding)
+        val spinnerParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        spinnerParams.bottomMargin = fieldMargin
+        spinner.layoutParams = spinnerParams
 
         val descriptionInput = EditText(this)
-
         descriptionInput.hint = "Description"
+        descriptionInput.setHintTextColor(Color.parseColor("#94A3B8"))
+        descriptionInput.setTextColor(Color.parseColor("#F8FAFC"))
+        descriptionInput.background = ContextCompat.getDrawable(this, R.drawable.bg_input_field)
+        descriptionInput.setPadding(fieldPadding, fieldPadding, fieldPadding, fieldPadding)
+        val descParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        descParams.bottomMargin = fieldMargin
+        descriptionInput.layoutParams = descParams
 
         val amountInput = EditText(this)
-
         amountInput.hint = "Amount (RM)"
-
+        amountInput.setHintTextColor(Color.parseColor("#94A3B8"))
+        amountInput.setTextColor(Color.parseColor("#F8FAFC"))
+        amountInput.background = ContextCompat.getDrawable(this, R.drawable.bg_input_field)
+        amountInput.setPadding(fieldPadding, fieldPadding, fieldPadding, fieldPadding)
         amountInput.inputType =
             InputType.TYPE_CLASS_NUMBER or
                     InputType.TYPE_NUMBER_FLAG_DECIMAL
@@ -262,7 +290,7 @@ class MainActivity : AppCompatActivity() {
         layout.addView(descriptionInput)
         layout.addView(amountInput)
 
-        val dialog = AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this, R.style.DarkDialogTheme)
             .setTitle("Add Expense")
             .setView(layout)
             .setPositiveButton("Save", null)
@@ -270,6 +298,9 @@ class MainActivity : AppCompatActivity() {
             .create()
 
         dialog.show()
+        dialog.window?.setBackgroundDrawableResource(R.drawable.bg_card_surface)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(Color.parseColor("#60A5FA"))
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(Color.parseColor("#94A3B8"))
 
         dialog.getButton(
             AlertDialog.BUTTON_POSITIVE
