@@ -21,7 +21,6 @@ class AboutActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_about)
 
-        // Adjust screen padding
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.aboutMain)
         ) { view, insets ->
@@ -40,7 +39,6 @@ class AboutActivity : AppCompatActivity() {
             insets
         }
 
-        // Connect XML components
         val txtDeveloperInfo =
             findViewById<TextView>(R.id.txtDeveloperInfo)
 
@@ -53,9 +51,8 @@ class AboutActivity : AppCompatActivity() {
         val btnBackAbout =
             findViewById<Button>(R.id.btnBackAbout)
 
-        // Developer information
         txtDeveloperInfo.text = """
-            Student Name: MUHAMMAD ALIM ILMAN BIN KAMRUZAMAN
+            Student Name: MUHAMMAD ALIM ILMAN BIN KAMARUZAMAN
 
             Student ID: 2025223794
 
@@ -65,7 +62,6 @@ class AboutActivity : AppCompatActivity() {
 
         """.trimIndent()
 
-        // Open GitHub using button
         btnGithub.setOnClickListener {
             openGithub()
         }
